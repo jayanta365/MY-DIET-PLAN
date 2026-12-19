@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#202328">
+<title>My Gut-Friendly Meal Planner</title>
+<style>
+:root{--ink:#17352d;--muted:#687d75;--green:#176b53;--mint:#e8f5ee;--lime:#d9f36a;--cream:#fbfaf4;--coral:#ff806b;--yellow:#fff1c9;--red:#a33b38;--line:#e3ebe4;--white:#fff;--shadow:0 14px 40px #17352d12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.hero{background:radial-gradient(circle at 88% 18%,#c8edb4 0,transparent 26%),linear-gradient(125deg,#124c40,#21745a);color:white;padding:36px 0 42px;overflow:hidden;position:relative}.hero:after{content:"🥝";position:absolute;right:8%;bottom:-40px;font-size:180px;opacity:.12;transform:rotate(-18deg)}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:#d7eee2}.brand{font-weight:800;letter-spacing:.12em}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.03;max-width:700px;margin:28px 0 12px;letter-spacing:-.04em}.hero p{max-width:650px;color:#d9eee4;margin:0;font-size:16px}.phase{display:inline-flex;gap:8px;align-items:center;margin-top:22px;background:#ffffff20;border:1px solid #ffffff3d;padding:9px 14px;border-radius:30px;font-size:13px}
+nav{position:sticky;top:0;z-index:10;background:#fbfaf4ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.navinner{display:flex;gap:8px;overflow:auto;padding:11px 0;scrollbar-width:none}.navinner a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;padding:9px 13px;border-radius:30px}.navinner a:hover{background:var(--mint);color:var(--green)}
+main{padding:28px 0 70px}.section{margin:0 0 34px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);font-weight:800}.section h2{font-size:26px;letter-spacing:-.03em;margin:3px 0}.sub{color:var(--muted);font-size:14px;margin:0}.datebar{display:flex;gap:9px;overflow:auto;padding:4px 1px 12px;scrollbar-width:thin}.datebtn{flex:0 0 auto;border:1px solid var(--line);background:white;color:var(--ink);border-radius:15px;padding:11px 15px;text-align:left;min-width:88px;box-shadow:0 3px 12px #17352d08}.datebtn strong{display:block;font-size:15px}.datebtn span{font-size:11px;color:var(--muted)}.datebtn.active{background:var(--green);color:white;border-color:var(--green)}.datebtn.active span{color:#d7eee2}
+.day-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.pill{border-radius:30px;background:var(--mint);color:var(--green);padding:6px 11px;font-size:12px;font-weight:700}.meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.meal{background:white;border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);position:relative;overflow:hidden}.meal:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent,var(--green))}.mealhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.mealname{font-weight:800;font-size:15px}.time{font-size:12px;color:var(--muted);background:#f4f7f3;padding:5px 9px;border-radius:20px;white-space:nowrap}.food{padding:9px 0;border-top:1px solid #f0f3ef}.food:first-of-type{border-top:0}.foodtop{display:flex;align-items:flex-start;gap:8px}.foodname{font-weight:700;font-size:14px;flex:1}.qty{font-size:12px;color:var(--green);font-weight:700;white-space:nowrap}.foodnote{font-size:12px;color:var(--muted);margin:3px 0 0 26px}.check{width:18px;height:18px;accent-color:var(--green);margin:1px 0 0}.done .foodname{text-decoration:line-through;color:#93a39b}.mealnote{font-size:12px;color:#7c6b3d;background:#fff8e6;border-radius:10px;padding:8px 10px;margin-top:8px}
+.actual-intake{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.actual-intake label{display:block;font-size:12px;font-weight:800;color:var(--green);margin-bottom:5px}
+.actual-intake textarea{width:100%;min-height:58px;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:13px;resize:vertical;background:#fcfefa;color:var(--ink)}
+.symptom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.symptom-option{display:flex;align-items:center;gap:8px;background:#f7faf6;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:13px}
+.symptom-option input{accent-color:var(--green);width:17px;height:17px}
+@media(max-width:420px){.symptom-grid{grid-template-columns:1fr}}
+.avoid-panel{border-color:#f0d1d0}.avoid-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.avoid-groups>div{background:#fff7f6;border:1px solid #f3dfdd;border-radius:13px;padding:12px}.avoid-groups strong{font-size:13px;color:#963f3b}.avoid-groups p{font-size:12px;color:#5f625f;margin:5px 0 0}.oil-panel{border-top:4px solid #d7a94a}.shop-tools{background:#fff;border:1px solid #f0c5c2;border-radius:16px;padding:14px}.shop-tools>label{display:block;font-size:14px;font-weight:900;color:#8f2424;margin-bottom:6px}.shop-tools input{width:100%;border:2px solid #d98b86;border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;background:#fffafa;color:var(--ink)}.shop-tip{font-size:12px;color:#8f2424;font-weight:700;margin:9px 0}.shop-list{grid-template-columns:1fr}.avoid-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.avoid-category{background:#fff7f6;border:1px solid #f3dfdd;border-radius:13px;padding:12px}.avoid-item{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:2px solid #e9aaa5;background:#ffe4e2;color:#7e2525;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;min-height:48px}.avoid-item input{width:20px;height:20px;accent-color:#a52d2d;flex:0 0 auto}.avoid-item.checked{background:#f7d0cd;opacity:.72}.avoid-item.checked span{text-decoration:line-through}.shop-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}.oil-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.oil-card{display:flex;flex-direction:column;gap:3px;border:1px solid #eadcb7;background:#fffaf0;border-radius:14px;padding:14px}.oil-card span{font-size:23px}.oil-card strong{font-size:14px}.oil-card small{font-size:11px;color:var(--muted)}
+.progressbox{background:white;border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin:15px 0 0}.progressrow{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.track{height:8px;background:#edf2ed;border-radius:20px;overflow:hidden;margin-top:9px}.fill{height:100%;width:0;background:linear-gradient(90deg,#67bd89,#c2df57);border-radius:20px;transition:width .25s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow)}.panel h3{margin:0 0 12px;font-size:17px}.list{list-style:none;margin:0;padding:0}.list li{padding:9px 0;border-top:1px solid #f0f3ef;font-size:13px;display:flex;gap:9px}.list li:first-child{border-top:0}.yes{color:var(--green);font-weight:900}.no{color:var(--red);font-weight:900}.caution{background:#fff4df;border:1px solid #f4dfb1;border-radius:16px;padding:14px 16px;color:#705a2b;font-size:13px;margin-top:14px}
+.habits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.habit{background:white;border:1px solid var(--line);border-radius:16px;padding:14px}.habit strong{display:block;font-size:13px}.habit span{font-size:12px;color:var(--muted)}.habit input{accent-color:var(--green);margin-right:6px}
+.tracker{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:700;color:var(--muted)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink)}.field textarea{min-height:76px;resize:vertical}.wide{grid-column:1/-1}.btn{border:0;border-radius:30px;background:var(--green);color:white;padding:10px 17px;font-weight:700}.btn.secondary{background:var(--mint);color:var(--green)}.saved{font-size:12px;color:var(--green);margin-left:8px}
+footer{background:#123f35;color:#d6e9df;padding:25px 0;font-size:12px}footer strong{color:white}.footerrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.permitted-panel{border-color:#c7e4cb;background:linear-gradient(145deg,#f5fff6,#fff)}.permitted-tools{border-color:#c8e5ce;background:#fbfffb}.permitted-tools>label{color:#176b3a}.permitted-tools input{border-color:#9bcbaa;background:#fff}.permitted-tools .shop-tip{color:#236d3f}.permitted-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}.permitted-category{background:#f1fbf2;border:1px solid #cce7d0;border-radius:14px;padding:13px}.permitted-category h4{font-size:12px;letter-spacing:.04em;color:#176b3a;margin:0 0 9px}.permitted-items{display:grid;grid-template-columns:1fr;gap:6px}.permitted-item{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid #d9eddd;border-radius:9px;padding:8px 9px;font-size:13px;font-weight:700;color:#244b30}.food-dot{display:inline-grid;place-items:center;flex:0 0 19px;width:19px;height:19px;border-radius:50%;background:#d8f1dd;color:#176b3a;font-size:12px;font-weight:900}.permitted-item span:last-child{overflow-wrap:anywhere}
+@media(max-width:700px){.avoid-groups,.shop-list,.avoid-items,.permitted-groups{grid-template-columns:1fr}.oil-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 15px}.hero{padding:26px 0 32px}.hero:after{font-size:110px;right:-4%;bottom:-23px}.topline{font-size:11px}.meals,.grid2{grid-template-columns:1fr}.habits{grid-template-columns:1fr 1fr}.section h2{font-size:23px}.meal{padding:15px}.tracker{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.habits{grid-template-columns:1fr}.tracker{grid-template-columns:1fr}.wide{grid-column:auto}.datebtn{min-width:78px;padding:10px 12px}}
+
+/* Dark mode redesign */
+:root{color-scheme:dark;--ink:#edf5f1;--muted:#a4b8ae;--green:#8bd5ad;--mint:#203b31;--lime:#d9f36a;--cream:#0c1512;--line:#294238;--white:#14231d;--shadow:0 14px 38px #0006}
+body{background:#0b1411;color:var(--ink)}
+.hero{background:radial-gradient(circle at 88% 18%,#31563a 0,transparent 28%),linear-gradient(125deg,#071d18,#163c30)}
+nav{background:#101d18ed;border-color:#294238}
+.navinner a{color:#a9bdb2}.navinner a:hover{background:#203b31;color:#a5e6bd}
+.panel,.meal,.datebtn,.progressbox,.habit{background:#14231d;border-color:#294238;color:var(--ink)}
+.datebtn{box-shadow:none;color:var(--ink)}.datebtn.active{background:#276b4e;border-color:#4e9b73}
+.time{background:#20352b;color:#b8cbbf}.food{border-color:#294238}.foodnote{color:#a4b8ae}
+.actual-intake textarea,.field input,.field select,.field textarea{background:#0d1914;color:#edf5f1;border-color:#365246}
+.actual-intake label,.field label{color:#9cdbb5}
+.symptom-option{background:#1a2d24;border-color:#345044;color:#e5f0e9}
+.pill{background:#203b31;color:#a7e4bd}.track{background:#25382e}
+.caution{background:#2b281b;border-color:#5b4c2c;color:#e8d6a2}
+.permitted-panel{background:linear-gradient(145deg,#14251c,#101b16);border-color:#315b43}
+.permitted-tools{background:#101d17;border-color:#315b43}
+.permitted-tools>label{color:#a8e8ba}.permitted-tools input{background:#0b1510;color:#f0f7f2;border-color:#477a58}
+.permitted-tools .shop-tip{color:#a9dcb6}
+.permitted-category{background:#17291f;border-color:#315b43}.permitted-category h4{color:#a7e8b8}
+.permitted-item{background:#1e3328;border-color:#355a42;color:#e8f5eb}
+.food-dot{background:#2a5038;color:#b4f0c5}
+.oil-panel{border-top-color:#b9954d}.oil-card{background:#24251e;border-color:#5b5134;color:#f4edda}.oil-card small{color:#c0b9a6}
+footer{background:#071d17}
+/* Dropdown food guide */
+.food-guide-controls{display:grid;grid-template-columns:minmax(190px,.85fr) 1.4fr;gap:12px;align-items:end}
+.food-guide-controls .field select{min-height:48px;font-weight:700}
+.permitted-groups{display:block;margin-top:14px}
+.permitted-category{padding:15px}
+.permitted-category h4{font-size:13px;margin-bottom:12px}
+.permitted-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.permitted-item{align-items:center;min-height:68px;gap:12px;padding:9px 11px;border-radius:13px}
+.food-visual{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:12px;background:#294535;font-size:27px;box-shadow:inset 0 0 0 1px #4a7658}
+.food-label{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+#permittedCount{color:#a9dcb6;font-weight:700}
+/* Journal redesign */
+.journal-shell{background:linear-gradient(145deg,#14251e,#101b16);border:1px solid #315342;border-radius:24px;padding:clamp(15px,3vw,26px);box-shadow:0 18px 44px #0005}
+.journal-intro{display:flex;align-items:center;gap:13px;padding:15px;border-radius:17px;background:linear-gradient(110deg,#1e3d2d,#20362b);margin-bottom:18px}
+.journal-intro .journal-icon{font-size:31px}.journal-intro strong{display:block;font-size:15px;color:#d9f7e2}.journal-intro span{display:block;color:#a9c8b4;font-size:12px}
+.journal-datebox{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:12px}.journal-datebox .field{min-width:min(100%,260px)}
+.journal-block{border:1px solid #2d493b;background:#13221b;border-radius:17px;padding:15px;margin-top:14px}
+.journal-block h3{font-size:15px;margin:0 0 12px;color:#b7edc6}.journal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.journal-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.journal-shell .btn{background:#39845d;color:#fff}.journal-shell .btn.secondary{background:#294637;color:#bcebc9}
+.journal-shell .caution{margin-top:14px}
+@media(max-width:700px){.food-guide-controls{grid-template-columns:1fr}.permitted-items{grid-template-columns:1fr}.journal-grid{grid-template-columns:1fr}.journal-intro{align-items:flex-start}}
+
+
+/* Recipe cards */
+.recipe-box{margin:13px 0 2px;border:1px solid #355747;border-radius:14px;background:#102019;overflow:hidden}
+.recipe-box summary{cursor:pointer;list-style:none;padding:11px 13px;color:#a8e5bd;font-size:13px;font-weight:850;display:flex;align-items:center;gap:8px}
+.recipe-box summary::-webkit-details-marker{display:none}.recipe-box summary:after{content:'＋';margin-left:auto;font-size:18px;color:#d7f36c}.recipe-box[open] summary:after{content:'−'}
+.recipe-content{padding:0 13px 13px;color:#e2eee7;font-size:12px}.recipe-content h5{font-size:12px;color:#9bdcb2;margin:10px 0 5px}.recipe-content ul,.recipe-content ol{margin:4px 0 8px;padding-left:19px}.recipe-content li{padding:2px 0}.recipe-tip{padding:8px 10px;background:#20382b;border-radius:9px;color:#c9e6d2;margin-top:8px}
+
+
+/* Calm, low-glare charcoal + warm ivory redesign */
+:root{color-scheme:dark;--ink:#e9e6df;--muted:#aaa69d;--green:#d8b477;--mint:#302d29;--cream:#17191c;--line:#393a3d;--white:#222529;--shadow:0 12px 30px #0004}
+body{background:#17191c;color:#e9e6df}
+.hero{background:radial-gradient(circle at 88% 18%,#4a4140 0,transparent 29%),linear-gradient(125deg,#202328,#343238);color:#f5f1e9}
+.hero p,.topline{color:#d0cbc2}.phase{background:#ffffff12;border-color:#ffffff2b}
+nav{background:#202328ed;border-color:#393a3d}.navinner a{color:#c0bbb2}.navinner a:hover{background:#37332f;color:#f0d4a2}
+.eyebrow{color:#d8b477}.section h2{color:#f0ede7}
+.panel,.meal,.datebtn,.progressbox,.habit{background:#222529;border-color:#3b3d40;color:#e9e6df}
+.datebtn.active{background:#62513a;border-color:#a78a5d}.datebtn.active span{color:#f0dfc4}
+.pill{background:#38332c;color:#e5c894}.time{background:#34363a;color:#c9c4bb}
+.food{border-color:#3b3d40}.qty,.actual-intake label,.field label{color:#e0bf86}.foodnote{color:#b8b2a8}
+.actual-intake textarea,.field input,.field select,.field textarea{background:#191c20;color:#f0ede7;border-color:#48494c}
+.symptom-option{background:#2b2e32;border-color:#45474a;color:#e9e6df}.track{background:#3a3c40}.fill{background:linear-gradient(90deg,#b18e5c,#e1c28b)}
+.caution{background:#332d24;border-color:#65533a;color:#ead7b7}
+.permitted-panel{background:#222529;border-color:#49433a}.permitted-tools{background:#202328;border-color:#49433a}.permitted-tools>label,.permitted-category h4{color:#e4c38f}.permitted-tools input{background:#191c20;color:#f0ede7;border-color:#756247}.permitted-tools .shop-tip,#permittedCount{color:#d2b681}
+.permitted-category{background:#292b2f;border-color:#48494c}.permitted-item{background:#202328;border-color:#48494c;color:#eee9df}.food-visual{background:#39352f;box-shadow:inset 0 0 0 1px #5b5142}
+.oil-card{background:#2b2b2b;border-color:#5a5040;color:#f0e8d8}.oil-card small{color:#c6bca9}
+.journal-shell{background:#222529;border-color:#48494c}.journal-intro{background:linear-gradient(110deg,#39332c,#2b2d31)}.journal-intro strong{color:#f1dfc0}.journal-intro span{color:#c9c1b5}.journal-block{background:#25282c;border-color:#44464a}.journal-block h3{color:#e4c38f}.journal-shell .btn{background:#8a6d43;color:#fff}.journal-shell .btn.secondary{background:#3b3832;color:#ead9bb}
+footer{background:#202328;color:#c6c0b6}footer strong{color:#f5f0e7}
+/* Each food has its own immediately-following recipe card */
+.food-entry{padding:7px 0 10px;border-top:1px solid #393a3d}.food-entry:first-of-type{border-top:0}.food-entry .food{border:0;padding:3px 0 5px}.food-recipe{margin:5px 0 2px;background:#2a2c30;border:1px solid #45474a;border-radius:13px}.food-recipe summary{padding:10px 12px;color:#e8c995;display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;font-size:13px}.food-recipe summary:after{grid-column:2;grid-row:1;justify-self:end;color:#e8c995}.recipe-chef{grid-row:1 / span 2;font-size:20px}.recipe-subtitle{grid-column:2;color:#aaa69d;font-size:10px;font-weight:600;letter-spacing:.03em}.recipe-content{padding:0 13px 13px;color:#e8e5de;font-size:13px;line-height:1.6}.recipe-content h5{color:#e3c18b;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:13px 0 6px}.recipe-content ol{padding-left:21px;margin:6px 0}.recipe-content li{padding:4px 0 4px 3px}.recipe-meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.recipe-meta span{background:#39352f;color:#e5c995;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}.recipe-ingredient{background:#343235;border-left:3px solid #b99564;border-radius:9px;padding:9px 11px;margin-top:10px}.recipe-ingredient strong{color:#f0d4a2}.recipe-ingredient p{margin:3px 0 0}.recipe-tip{background:#38332c;color:#e5d4b7;border:1px solid #544938;border-radius:10px;padding:9px 11px;margin-top:10px}
+.check{accent-color:#c9a46d}.done .foodname{color:#aaa69d}
+@media(max-width:700px){.food-recipe summary{font-size:12px}.recipe-content{font-size:12px}.hero{background:linear-gradient(125deg,#202328,#343238)}}
+
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="topline"><div class="brand">MY FOOD • MY GUT</div><div>PERSONAL MEAL COMPANION</div></div>
+<h1>Eat well.<br>Feel lighter.</h1>
+<p>Your dietitian’s Low-FODMAP elimination meal plan, organised into an easy daily guide. See each meal, portions, food notes and your daily symptom journal in one place.</p>
+<div class="phase">🌿 Strict plan starts Monday · 21 December 2026</div>
+</div></header>
+<nav><div class="wrap navinner"><a href="#planner">Daily meals</a><a href="#guide">Permitted foods</a><a href="#tracker">Symptom diary</a></div></nav>
+<main class="wrap">
+<div class="caution" style="margin-bottom:22px"><strong>Start date reminder:</strong> Follow the strict diet plan from Monday, 21 December 2026. Dates before 21 December are not part of this active plan.</div>
+<section class="section" id="planner">
+<div class="sectionhead"><div><div class="eyebrow">Your daily menu</div><h2>What’s on the plate?</h2><p class="sub">Your strict diet-plan start date is Monday, 21 December 2026. Choose a date to view the meal schedule.</p></div></div>
+<div class="datebar" id="datebar"></div>
+<div id="daySummary" class="day-summary"></div>
+<div class="meals" id="meals"></div>
+<div class="progressbox"><div class="progressrow"><span>Today's meal checklist</span><span id="progressText">0 / 0 completed</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
+</section>
+<section class="section" id="guide">
+<div class="sectionhead"><div><div class="eyebrow">Quick food guide</div><h2>Choose wisely</h2><p class="sub">Follow your prescribed list and portion sizes during the elimination phase.</p></div></div>
+<div class="panel permitted-panel">
+<h3><span class="yes">✓</span> Foods you can choose from</h3>
+<p class="sub" style="margin-bottom:12px">A quick-view shopping guide based on the green “LOW FODMAP” column in your uploaded reference. Search by food name or browse by category. No checkboxes — just a clear list to view while shopping.</p>
+<div class="shop-tools permitted-tools">
+<div class="food-guide-controls">
+<div class="field"><label for="foodGroupSelect">Select a food group</label><select id="foodGroupSelect"><option value="ALL">All permitted food groups</option></select></div>
+<div class="field"><label for="permittedSearch">Search within the list</label><input id="permittedSearch" type="search" placeholder="Search carrot, rice, chicken, kiwi..."></div>
+</div>
+<div class="shop-tip">Choose a category to see its complete list. Each food has a visual icon to help identify it while shopping. Portion notes are shown where your reference provides them.</div>
+<div id="permittedList" class="permitted-groups" aria-live="polite"></div><div class="shop-foot"><span id="permittedCount">Foods listed</span></div></div>
+</div>
+<div class="caution"><strong>Important:</strong> This is a transcription of the green “LOW FODMAP” column, not a guarantee that every food suits you personally. Follow the portion and preparation comments in the PDF. The reference lists “None” under Low-FODMAP pulses / legumes, so no pulses or legumes are included here. For mixed dishes (poha, chilla, curry or pulao), use only listed ingredients and avoid onion, garlic and other red-list ingredients.</div>
+<div class="grid2" style="margin-top:14px">
+<div class="panel"><h3>🔥 For acidity / reflux</h3><ul class="list">
+<li><span class="no">−</span> Limit spicy food, excess chilli and hot sauces.</li><li><span class="no">−</span> Avoid personal citrus triggers, tomato gravies / ketchup, fried high-fat food, chocolate and excess caffeine.</li><li><span class="no">−</span> Avoid carbonated drinks, peppermint / spearmint, alcohol and smoking.</li><li><span class="yes">✓</span> Eat smaller meals; finish dinner about 3 hours before bed.</li><li><span class="yes">✓</span> Do not lie down for 2–3 hours after meals.</li>
+</ul></div>
+<div class="panel"><h3>🌱 For bowel regularity</h3><ul class="list">
+<li><span class="yes">✓</span> Increase suitable fibre gradually: oats, chia, ground flaxseed and low-FODMAP vegetables.</li><li><span class="yes">✓</span> Cook vegetables regularly; avoid suddenly increasing raw salads.</li><li><span class="yes">✓</span> Follow a regular toilet routine, preferably after breakfast.</li><li><span class="yes">✓</span> Walk 10–15 minutes after meals as tolerated.</li><li><span class="no">!</span> Excess fibre or large raw-vegetable portions may worsen gas and bloating.</li>
+</ul></div></div>
+</section>
+<section class="section" id="tracker">
+<div class="sectionhead"><div><div class="eyebrow">21-day personal journal</div><h2>What I ate & how I felt</h2><p class="sub">Choose a day, record everything you ate and any symptoms, then download that day's PDF report.</p></div></div>
+<div class="journal-shell">
+<div class="journal-intro"><div class="journal-icon">📔</div><div><strong>Your daily food & symptom record</strong><span>Record what you actually ate, then track how your body responded.</span></div></div>
+<div class="journal-datebox"><div class="field"><label for="journalDate">Choose diary date · 21 Dec 2026 – 10 Jan 2027</label><input type="date" id="journalDate" min="2026-12-21" max="2027-01-10" value="2026-12-21"></div></div>
+<div class="day-summary" id="journalDayStatus"></div>
+<div class="caution" style="margin:0 0 15px">Write what you actually ate in the field inside each meal card above, including any substitutions and quantities. The daily PDF will use your actual entries, not the sample foods in the prescribed menu.</div>
+<form id="dailyJournal">
+<div class="journal-block"><h3>🩺 Symptoms today · Select all that apply</h3>
+<div class="symptom-grid" id="symptomChecklist">
+<label class="symptom-option"><input type="checkbox" value="No symptoms"> No symptoms</label>
+<label class="symptom-option"><input type="checkbox" value="Acidity / heartburn"> Acidity / heartburn</label>
+<label class="symptom-option"><input type="checkbox" value="Gas"> Gas</label>
+<label class="symptom-option"><input type="checkbox" value="Bloating"> Bloating</label>
+<label class="symptom-option"><input type="checkbox" value="Abdominal pain / cramps"> Abdominal pain / cramps</label>
+<label class="symptom-option"><input type="checkbox" value="Loose stool / diarrhoea"> Loose stool / diarrhoea</label>
+<label class="symptom-option"><input type="checkbox" value="Constipation"> Constipation</label>
+<label class="symptom-option"><input type="checkbox" value="Nausea"> Nausea</label>
+<label class="symptom-option"><input type="checkbox" value="Urgency to pass stool"> Urgency to pass stool</label>
+<label class="symptom-option"><input type="checkbox" value="Excessive belching"> Excessive belching</label>
+</div></div>
+<div class="journal-block"><h3>📊 Digestive & daily measurements</h3><div class="journal-grid">
+<div class="field"><label for="journalStool">Stool consistency (Bristol type)</label><select id="journalStool"><option value="">Select</option><option>1–2 · Hard / constipated</option><option>3–4 · Formed</option><option>5 · Soft</option><option>6 · Mushy</option><option>7 · Watery</option></select></div>
+<div class="field"><label for="journalFrequency">Bowel movements today</label><input id="journalFrequency" placeholder="e.g. 2 times"></div>
+<div class="field"><label for="journalAcidity">Acidity / heartburn</label><select id="journalAcidity"><option value="">Select</option><option>None</option><option>Mild</option><option>Moderate</option><option>Severe</option></select></div>
+<div class="field"><label for="journalBloating">Gas / bloating</label><select id="journalBloating"><option value="">Select</option><option>None</option><option>Mild</option><option>Moderate</option><option>Severe</option></select></div>
+<div class="field"><label for="journalWater">Water / fluids (litres)</label><input type="number" id="journalWater" min="0" max="10" step=".1" placeholder="e.g. 2.5"></div>
+<div class="field"><label for="journalSleep">Sleep (hours)</label><input type="number" id="journalSleep" min="0" max="24" step=".5" placeholder="e.g. 7.5"></div>
+</div></div>
+<div class="journal-block"><h3>📝 Notes & possible triggers</h3><div class="field"><label for="journalOther">Other observations / possible food triggers / activity</label><textarea id="journalOther" placeholder="Stress, exercise, sleep quality, unusual foods, medicines or anything else worth noting..."></textarea></div></div>
+<div class="journal-actions">
+<button class="btn" type="submit">Save this day's journal</button>
+<button class="btn secondary" type="button" id="downloadDayPdf">↓ Download this day as PDF</button>
+<span class="saved" id="journalSaveMsg" aria-live="polite"></span>
+</div>
+</form>
+<div class="caution" style="margin-top:15px">Your entries are saved in this browser on this device. Download the daily PDF regularly as a backup, especially before clearing browser data or changing devices.</div>
+</div>
+</section>
+<section class="section"><div class="caution"><strong>Plan notes:</strong> Your document describes a temporary elimination phase of approximately 2–6 weeks under professional supervision, followed by structured food reintroduction. Do not make the elimination diet permanent or add multiple new foods at once. Optional gond katira, ginger infusion, isabgol and digestive powder are not automatic daily treatments; check suitability with your treating clinician. The plan also says ginger may aggravate heartburn in some people.</div></section>
+</main>
+<footer><div class="wrap footerrow"><div><strong>MY FOOD • MY GUT</strong><br>Personal meal companion · Based on the diet plan you provided</div><div>For personal organisation only · Follow your dietitian’s latest advice</div></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const days=[
+{date:"2026-12-18",label:"Fri",meals:[
+["Early morning","08:00 AM",[["Almonds without skin","5 almonds","Soak overnight"],["Warm water","250 ml",""]]],
+["Breakfast","10:00 AM",[["Eggs","4 eggs","1 whole egg + 3 egg whites"],["Vegetable poha","1 bowl · 220 g","Choose listed Low-FODMAP vegetables; no onion / garlic. Green capsicum or tomato are listed alternatives."]]],
+["Mid-morning","11:30 AM",[["Ripe banana","1 small · 101 g","Fruit choice from your Low-FODMAP reference list."]]],
+["Lunch","02:30 PM",[["Rice","200 g",""],["Salad","75 g","Choose from the Low-FODMAP list; tomato or white radish are listed alternatives."],["Chicken","150 g","Grilled, gravy, air-fried or curry; no onion / garlic."]]],
+["Evening","05:00 PM",[["Green tea","1 teacup · 180 g",""],["Roasted makhana","30 g","Use only plain salt / pure spices; no packaged chaat masala or sauce."]]],
+["Dinner","08:00 PM",[["Rice","200 g",""],["Tofu","200 g","Grilled, gravy, air-fried or curry; no onion / garlic."],["Zucchini","150 g","Sautéed."]]],
+["Post dinner","09:00 PM",[["Chamomile tea","1 teacup · 180 g",""]]]]},
+{date:"2026-12-19",label:"Sat",meals:[
+["Early morning","07:30 AM",[["Almonds without skin","5 almonds","Soak overnight"],["Walnuts","2 pieces","Soak overnight"],["Warm water","250 ml",""]]],
+["Breakfast","10:30 AM",[["Rolled oats","50 g",""],["Lactose-free milk","200 ml","Almond milk may also be used."],["Ripe banana","1 small · 101 g",""],["Flaxseeds","1 tsp · 5 g",""],["Eggs","4 eggs","Scrambled / omelette; 1 whole egg + 3 egg whites."]]],
+["Mid-morning","11:30 AM",[["Kiwi","1 fruit · 69 g","Fruit choice from your Low-FODMAP reference list."]]],
+["Lunch","02:30 PM",[["Foxtail millet rice","200 g","No onion / garlic in anything."],["Salad","75 g","Choose from Low-FODMAP list; tomato or green olives are listed alternatives."],["Egg","2 eggs","Omelette; no onion / garlic."],["Tofu","200 g",""]]],
+["Evening","05:00 PM",[["Puffed rice poha","50 g","No onion / garlic."],["Green tea","1 teacup · 180 g",""]]],
+["Dinner","08:00 PM",[["Quinoa","200 g","Or listed green capsicum / zucchini option; no onion / garlic."],["Fish steak","1 piece · 315 g","Grilled, gravy, air-fried or curry; no onion / garlic."]]],
+["Post dinner","10:00 PM",[["Chamomile tea","1 teacup · 180 g",""]]]]},
+{date:"2026-12-20",label:"Sun",meals:[
+["Early morning","07:30 AM",[["Almonds without skin","5 almonds","Soak overnight"],["Warm water","250 ml",""]]],
+["Breakfast","10:30 AM",[["Rice flour chilla","3 pieces · 70 g",""],["Coconut chutney","1 tbsp · 15 g","No onion / garlic."],["Eggs","4 eggs","1 whole egg + 3 egg whites."]]],
+["Mid-morning","11:30 AM",[["Papaya","75 g",""]]],
+["Lunch","02:30 PM",[["Rice","200 g",""],["Bottle gourd","100 g","No onion / garlic."],["Salad","75 g","Low-FODMAP list; tomato or green capsicum listed alternatives."],["Chicken curry","150 g","No onion / garlic."]]],
+["Evening","05:00 PM",[["Lactose-free yogurt","100 g",""],["Flaxseeds","1 tsp · 5 g","Roasted and ground."]]],
+["Dinner","08:00 PM",[["Tofu bhurji","200 g","No onion / garlic."],["Millet roti","4 rotis · 50 g","No jowar; choose from other millets."],["Salad","75 g",""]]],
+["Post dinner","10:00 PM",[["Chamomile tea","1 teacup · 180 g",""]]]]},
+{date:"2026-12-21",label:"Mon",meals:[
+["Early morning","07:30 AM",[["Almonds without skin","5 almonds","Soak overnight"],["Walnuts","2 pieces","Soak overnight"],["Soaked flaxseed water","250 ml",""]]],
+["Breakfast","10:30 AM",[["Buckwheat pancake","3 pieces · 50 g",""],["Fresh mint and coriander garnish","Small portion","Use as herbs only; no chutney or sauce."],["Eggs","4 eggs","1 whole egg + 3 egg whites; scrambled / omelette / boiled."]]],
+["Mid-morning","11:30 AM",[["Pineapple","70 g","Your Low-FODMAP reference recommends about 70 g fresh fruit per serving."]]],
+["Lunch","02:00 PM",[["Rice","200 g",""],["Salad","75 g","Choose from Low-FODMAP list; zucchini or tomato listed alternatives."],["Tofu","200 g","Grilled, gravy, air-fried or curry; no onion / garlic."]]],
+["Evening","04:00 PM",[["Green tea","1 teacup · 180 g",""],["Makhana chaat","1 cup · 30 g",""]]],
+["Dinner","08:00 PM",[["Barnyard millet","200 g","Pulao or soft-cooked; no onion / garlic. Tomato or capsicum are listed options."],["Chicken","150 g","Grilled, gravy, air-fried or curry; no onion / garlic."]]],
+["Post dinner","10:00 PM",[["Chamomile tea","1 teacup · 180 g",""]]]]},
+{date:"2026-12-22",label:"Tue",meals:[
+["Early morning","07:30 AM",[["Almonds without skin","5 almonds","Soak overnight"],["Plain water","250 ml",""]]],
+["Breakfast","10:30 AM",[["Oats chilla with mixed vegetables","3 pieces · 50 g","Choose vegetables from your Low-FODMAP reference list; capsicum or tomato listed options."],["Fresh mint and coriander garnish","Small portion","Use as herbs only; no chutney or sauce."],["Eggs","4 eggs","1 whole egg + 3 egg whites; scrambled / omelette / boiled."]]],
+["Mid-morning","11:30 AM",[["Guava","1 fruit · 55 g",""]]],
+["Lunch","As printed: 11:30 PM",[["Rice","200 g","The source document prints 11:30 PM for lunch; confirm the intended time with your dietitian."],["Tofu tikka","200 g","No onion / garlic."],["Tomato and drumstick curry","150 g","No onion / garlic."]]],
+["Evening","05:00 PM",[["Rice flakes","30 g","Roasted with a little salt and pure spices; no packaged seasoning mix or sauce."],["Green tea","1 teacup · 180 g",""]]],
+["Dinner","08:00 PM",[["Millet roti","3 rotis · 50 g","No jowar; choose from other millets."],["Salad","75 g","Low-FODMAP list; tomato or green olives listed alternatives."],["Baked fish","250 g","Grilled, gravy, air-fried or curry; no onion / garlic."]]],
+["Post dinner","10:00 PM",[["Chamomile tea","1 teacup · 180 g",""]]]]},
+{date:"2026-12-23",label:"Wed",meals:[
+["Early morning","07:30 AM",[["Almonds without skin","5 almonds","Soak overnight"],["Walnuts","2 pieces","Soak overnight"],["Warm water","250 ml",""]]],
+["Breakfast","10:30 AM",[["Ragi porridge","200 g",""],["Eggs","4 eggs","1 whole egg + 3 egg whites; scrambled / omelette / boiled."]]],
+["Mid-morning","11:30 AM",[["Papaya","1 cup · 145 g",""]]],
+["Lunch","02:30 PM",[["Egg fried rice","200 g","No onion / garlic."],["Salad","75 g","Choose from Low-FODMAP list; tomato or green capsicum listed alternatives."],["Tofu","250 g","Grilled, gravy, air-fried or curry; no onion / garlic."]]],
+["Evening","05:00 PM",[["Green tea","1 teacup · 180 g",""],["Roasted makhana","30 g","Use only plain salt / pure spices; no packaged chaat masala or sauce."]]],
+["Dinner","08:00 PM",[["Rice","200 g",""],["Bottle gourd soup","1 bowl · 350 g","No onion / garlic."],["Grilled chicken","200 g","No onion / garlic."],["Mashed potato","100 g",""]]],
+["Post dinner","10:00 PM",[["Chamomile tea","1 teacup · 180 g",""]]]]},
+{date:"2026-12-24",label:"Thu",meals:[
+["Early morning","07:30 AM",[["Almonds without skin","5 almonds","Soak overnight"],["Warm water","250 ml",""]]],
+["Breakfast","10:30 AM",[["Fresh coriander and mint garnish","Small portion","Use as herbs only; no chutney or sauce."],["Ragi idli","3 pieces · 40 g",""],["Eggs","4 eggs","1 whole egg + 3 egg whites."]]],
+["Mid-morning","11:30 AM",[["Dragon fruit","1 cup · 180 g",""]]],
+["Lunch","02:30 PM",[["Grilled tofu","200 g","No onion / garlic."],["Salad","75 g","Low-FODMAP list; tomato or white radish listed alternatives."],["Vegetable millet pulao","200 g","Spring onion green tops only, or listed capsicum / spring onion options."]]],
+["Evening","05:00 PM",[["Chia seed coconut milk pudding","100 g",""]]],
+["Dinner","08:00 PM",[["Quinoa with vegetables","200 g","No onion / garlic; tomato or zucchini listed options."],["Fish curry","300 g","No onion / garlic; grilled / gravy / air-fried / curry."]]],
+["Post dinner","10:00 PM",[["Chamomile tea","1 teacup · 180 g",""]]]]}
+];
+days.splice(0,3);
+const colors=["#72b88b","#f2bd55","#8bb6d9","#d99ac1","#e79b77","#8dbd69","#a59bd5"];
+const bar=document.getElementById("datebar"),mealsEl=document.getElementById("meals");
+let active=0;
+function key(){return "gutplan-checks-"+days[active].date}
+
+function recipeForFood(name, mealName){
+ const n=name.toLowerCase();
+ if(n.includes('poha')) return ['Vegetable poha','Rinse the poha briefly in a sieve and let it soften for 5 minutes. Heat 1 tsp permitted oil; add cumin and a pinch of asafoetida. Add finely chopped carrot, green capsicum or tomato from the permitted list and cook until tender. Fold in poha, salt and a little turmeric; sprinkle water if dry, cover for 2 minutes, then finish with coriander leaves. Do not add onion, garlic, packaged masala or sauce.'];
+ if(n.includes('buckwheat pancake')) return ['Soft Indian-style buckwheat pancakes','Whisk the buckwheat flour with enough water to make a smooth, pourable batter; rest 10 minutes. Add salt, a pinch of cumin and finely chopped coriander. Heat a non-stick tawa, lightly grease with about ½ tsp oil, pour small pancakes and spread gently. Cook on medium-low heat until the edges set, flip and cook the other side. Serve warm with the planned eggs; avoid chutney and sauces.'];
+ if(n.includes('oats chilla')) return ['Oats and vegetable chilla','Grind rolled oats into a coarse flour. Mix with finely grated carrot and finely chopped green capsicum (or tomato), salt, cumin and water to make a thick pourable batter. Rest 8–10 minutes. Spread thinly on a lightly oiled hot tawa; cook 2–3 minutes, flip and cook until both sides are golden and fully set. Use no onion or garlic.'];
+ if(n.includes('rice flour chilla')) return ['Rice-flour chilla','Whisk rice flour with water, salt, cumin and finely chopped coriander to make a lump-free thin batter. Rest 5 minutes. Pour onto a lightly oiled medium-hot tawa and spread into a small circle. Cook until the top looks dry, flip and cook the other side. Make 3 small chillas; serve with the listed egg portion.'];
+ if(n.includes('ragi idli')) return ['Ragi idli','Use a ready fermented ragi-idli batter made without wheat, onion or garlic, or mix ragi flour with a little rice flour, salt, water and plain lactose-free yoghurt to a thick batter and rest 20 minutes. Add a small pinch of fruit salt immediately before steaming if needed. Pour into greased idli moulds and steam 10–12 minutes until a skewer comes out clean. Rest 2 minutes before unmoulding.'];
+ if(n.includes('ragi porridge')) return ['Creamy ragi porridge','Whisk ragi flour with a little cold water to make a smooth slurry. Bring the measured lactose-free milk or water to a gentle simmer, pour in the slurry while stirring, and cook on low heat for 6–8 minutes until glossy and fully cooked. Add only a small amount of permitted white sugar or maple syrup if needed; avoid jaggery and honey.'];
+ if(n.includes('tofu bhurji')) return ['Indian tofu bhurji','Drain and crumble firm tofu. Heat 1 tsp oil; add cumin and a pinch of asafoetida, then finely chopped tomato and green capsicum. Cook until soft. Add turmeric, coriander powder and salt. Fold in tofu and cook 4–5 minutes, stirring gently. Finish with fresh coriander. No onion, garlic, ketchup or ready-made masala mix.'];
+ if(n.includes('tofu tikka')) return ['Tawa tofu tikka','Press firm tofu for 10 minutes and cut into cubes. Mix lactose-free yoghurt (if tolerated) or a little oil with turmeric, cumin, coriander powder, mild chilli and salt. Coat tofu and rest 15 minutes. Thread or place on a hot non-stick tawa; cook, turning, until lightly browned and hot through. Use pure spices only; no garlic/onion powder.'];
+ if(n.includes('grilled tofu')||n.includes('tofu')) return ['Simple Indian tawa tofu','Drain firm tofu and pat dry. Cut into thick pieces. Rub with ½–1 tsp oil, turmeric, cumin, coriander powder and salt. Rest 10 minutes. Sear on a hot tawa 3–4 minutes per side until golden and heated through. For a softer version, add 2 tbsp water, cover and simmer briefly.'];
+ if(n.includes('chicken curry')) return ['Gentle no-onion, no-garlic chicken curry','Use the planned fresh chicken portion. Heat 1 tsp oil; add cumin and a pinch of asafoetida. Add chopped tomato and cook until soft. Stir in turmeric, coriander powder, cumin powder and a little mild chilli if tolerated. Add chicken, salt and enough hot water to make a light gravy. Cover and simmer until the thickest piece reaches 74°C / is fully cooked with no pink centre (usually 12–20 minutes depending on pieces). Finish with coriander leaves.'];
+ if(n.includes('grilled chicken')||n==='chicken') return ['Indian-style grilled chicken','Pat fresh chicken dry. Marinate with 1 tsp oil, salt, turmeric, cumin, coriander powder, a little mild chilli if tolerated and chopped coriander. Rest 20–30 minutes in the refrigerator. Cook on a covered non-stick pan or grill over medium heat, turning until browned and fully cooked; the centre should reach 74°C. Do not use onion/garlic marinades.'];
+ if(n.includes('fish curry')) return ['Light Indian fish curry','Rub fresh fish with salt and turmeric; rest 10 minutes. Heat 1 tsp oil, add cumin and a pinch of asafoetida. Add chopped tomato and cook to a soft base; add coriander powder and water. Simmer 3–4 minutes, slide in fish and cook gently until opaque and flakes easily (typically 6–10 minutes, depending on thickness). Finish with coriander. No onion, garlic or packaged curry paste.'];
+ if(n.includes('baked fish')||n.includes('fish steak')||n.includes('fish')) return ['Indian baked / tawa fish','Pat fish dry. Coat with 1 tsp oil, salt, turmeric, cumin, coriander powder and a little mild chilli if tolerated. Rest 10–15 minutes. Bake at 190°C for about 12–18 minutes depending on thickness, or cook covered on a tawa over medium-low heat, turning once. Fish is ready when opaque and flakes easily. Avoid onion/garlic in seasoning.'];
+ if(n.includes('egg fried rice')) return ['Indian egg fried rice','Use cooked, cooled rice and the planned egg/tofu portion. Heat 1 tsp oil in a wide pan; scramble the egg until set and remove. Add diced carrot or green capsicum, cook until tender, then add rice, salt, turmeric and a little cumin. Toss on medium-high heat for 2–3 minutes. Return egg and tofu, warm through and finish with coriander. No soy sauce, onion or garlic.'];
+ if(n.includes('millet pulao')||n.includes('vegetable millet pulao')) return ['Indian vegetable millet pulao','Rinse millet well; soak 20–30 minutes if time permits. Heat 1 tsp oil in a pan, add cumin and a pinch of asafoetida. Add permitted vegetables such as carrot, green capsicum or zucchini and sauté 2 minutes. Add drained millet, salt and about 2 parts water to 1 part millet (adjust to the grain), cover and cook on low until tender. Rest covered 5 minutes; fluff with a fork and add coriander. Use only green spring-onion tops if desired.'];
+ if(n.includes('barnyard millet')) return ['Soft barnyard millet pulao','Rinse millet thoroughly and soak 20–30 minutes. Heat 1 tsp oil; add cumin and a pinch of asafoetida. Add diced carrot, tomato or green capsicum and sauté. Add drained millet, salt and water (start with about 2 cups water per cup millet; adjust to packet directions). Cover and simmer until tender, 12–18 minutes. Rest 5 minutes and fluff. No onion or garlic.'];
+ if(n.includes('quinoa')) return ['Indian-style vegetable quinoa','Rinse quinoa very thoroughly under running water. Heat 1 tsp oil; add cumin and a pinch of asafoetida. Add permitted chopped vegetables such as carrot, zucchini or green capsicum and sauté until slightly tender. Add quinoa, salt and 2 parts water to 1 part quinoa. Cover and simmer 12–15 minutes until the water is absorbed and the grains show little tails. Rest 5 minutes, fluff and finish with coriander.'];
+ if(n.includes('bottle gourd soup')) return ['Bottle-gourd soup','Peel and dice bottle gourd. Simmer in water with a little salt and cumin until very soft, about 12–15 minutes. Blend until smooth. In a small pan warm ½ tsp oil or ghee, add a pinch of cumin and asafoetida, then pour over the soup. Adjust thickness with hot water. Do not add cream, onion or garlic.'];
+ if(n.includes('mashed potato')) return ['Soft mashed potato','Boil peeled potato cubes in lightly salted water until very tender. Drain well and mash while hot. Mix in a small amount of butter or lactose-free milk if tolerated, plus salt and a pinch of pepper or cumin. Keep the texture soft; avoid cream, cheese spreads and garlic.'];
+ if(n.includes('millet roti')) return ['Soft millet roti','Mix the planned millet flour with a pinch of salt. Add hot water gradually and mix with a spoon; when cool enough, knead into a soft dough. Rest covered 10 minutes. Divide and pat between two sheets or roll gently with a little dry flour. Cook on a medium-hot tawa, turning until brown spots appear and the centre is cooked. Brush with only a little ghee if desired.'];
+ if(n.includes('egg')||n==='egg') return ['Soft boiled / masala eggs','For boiled eggs, lower eggs gently into simmering water and cook 9–10 minutes for firm yolks; cool briefly and peel. For an omelette or scramble, beat the planned egg portion with salt, a pinch of turmeric and chopped coriander. Heat ½ tsp oil in a non-stick pan, pour in the egg and cook on low-medium heat until completely set, folding once. For the plan portion, use 1 whole egg plus 3 whites where specified.'];
+ if(n.includes('rice flakes')||n.includes('puffed rice')) return ['Light roasted rice flakes','Dry-roast the measured rice flakes in a pan on low heat until crisp. Add a pinch of salt and pure cumin powder. If making a soft snack, sprinkle a little water and cover briefly. Avoid packaged namkeen seasoning and sauces.'];
+ if(n.includes('rice')) return ['Plain soft rice','Rinse rice 2–3 times. Add to a pot with water (about 1 part rice to 2 parts water for a soft stovetop result; follow the rice variety). Add a little salt if desired, cover and cook on low until tender. Rest covered 5 minutes and fluff.'];
+ if(n.includes('salad')) return ['Simple low-FODMAP salad','Wash and dry the planned permitted vegetables. Use cucumber, tomato, carrot or radish in the listed serving amount; peel if preferred. Slice finely. Dress with a pinch of salt, chopped coriander and a few drops of lemon only if tolerated. Do not add onion, garlic, bottled dressing or sauce.'];
+ if(n.includes('zucchini')) return ['Lightly sautéed zucchini','Wash and slice zucchini. Heat ½–1 tsp oil; add cumin and a pinch of salt. Sauté on medium heat for 4–6 minutes until tender but not mushy. Finish with coriander.'];
+ if(n.includes('bottle gourd')) return ['Tender bottle gourd sabzi','Peel and dice bottle gourd. Heat 1 tsp oil; add cumin and asafoetida, then the gourd, turmeric and salt. Add 2–3 tbsp water, cover and cook 10–12 minutes until tender. Finish with coriander; no onion or garlic.'];
+ if(n.includes('makhana')) return ['Roasted makhana','Dry-roast makhana in a heavy pan on low heat for 5–7 minutes, stirring until crisp. Add a few drops of oil or a little ghee, salt and a pinch of pure cumin or turmeric. Cool before storing. Avoid packaged chaat masala.'];
+ if(n.includes('chamomile')||n.includes('green tea')||n==='tea') return ['Plain tea infusion','Heat fresh water until just boiled. For green tea, let it cool for 1–2 minutes, steep 2–3 minutes and remove the leaves/bag. For chamomile, steep 4–5 minutes. Keep it plain; avoid milk, honey and excess caffeine.'];
+ if(n.includes('coconut chutney')) return ['Small coconut accompaniment','Blend the measured coconut with a little water, salt and fresh coriander or mint until just coarse. Serve only the planned small portion. Do not add onion, garlic or packaged tempering mix.'];
+ if(n.includes('chia seed coconut milk pudding')) return ['Chia coconut pudding','Stir the measured chia seeds into the measured coconut milk. Let stand 10 minutes, stir again to prevent clumps, then refrigerate at least 2 hours or overnight until gelled. Keep to the planned portion; add no honey or jaggery.'];
+ if(n.includes('porridge')) return ['Warm grain porridge','Rinse the grain if needed. Simmer with water or lactose-free milk, stirring regularly, until completely soft and creamy. Add a little water if it thickens too much. Use only a small amount of permitted white sugar or maple syrup if required.'];
+ if(n.includes('almonds')||n.includes('walnuts')||n.includes('flaxseed')) return ['Prepare the measured nuts / seeds','Soak nuts overnight in clean water, then drain and peel almonds. For flaxseed, use freshly ground seed in the listed small amount; do not exceed the portion in your reference.'];
+ if(n.includes('pineapple')||n.includes('banana')||n.includes('papaya')||n.includes('guava')||n.includes('kiwi')||n.includes('dragon fruit')) return ['Fresh fruit serving','Wash the fruit, peel or remove the inedible skin as appropriate, cut just before eating and measure the portion shown in the plan. Eat the whole fruit rather than making juice.'];
+ return ['Simple preparation','Wash and prepare the measured ingredients. Use a small amount of one permitted cooking oil, salt and pure powdered spices as needed. Cook thoroughly using a gentle Indian home-style method (steam, boil, simmer or tawa-cook). Do not add onion, garlic, sauces or unlisted packaged seasoning.'];
+}
+function foodRecipeMarkup(food){
+ const r=recipeForFood(food[0], '');
+ const method=r[1];
+ return `<details class="recipe-box food-recipe"><summary><span class="recipe-chef">👩‍🍳</span><span>How to prepare ${food[0]}</span><span class="recipe-subtitle">Indian home-style recipe</span></summary><div class="recipe-content"><div class="recipe-meta"><span>⏱️ Simple preparation</span><span>🥄 Planned amount: ${food[1]}</span></div><div class="recipe-ingredient"><strong>Ingredients</strong><p>${food[1]} ${food[0]}, a little salt, ½–1 tsp permitted cooking oil if needed, and pure spices/herbs from your permitted list as suitable.</p></div><h5>Step-by-step preparation</h5><ol>${method.split(/(?<=[.!?])\s+/).filter(Boolean).map(step=>`<li>${step}</li>`).join('')}</ol>${food[2]?`<div class="recipe-tip"><strong>Plan note:</strong> ${food[2]}</div>`:''}<div class="recipe-tip"><strong>Keep it gut-friendly:</strong> Do not add onion, garlic, bottled sauces or packaged spice mixes. Use only ingredients from your permitted list and follow the stated portion.</div></div></details>`;
+}
+
+function render(){
+bar.innerHTML=days.map((d,i)=>`<button class="datebtn ${i===active?"active":""}" data-i="${i}"><strong>${d.date.slice(8)} ${d.label}</strong><span>${d.date.slice(5,7)==="12"?"December 2026":"January 2027"}</span></button>`).join("");
+bar.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=+b.dataset.i;render();if(typeof journalDate!=="undefined"){journalDate.value=days[active].date;loadJournal()}}));
+const d=days[active];document.getElementById("daySummary").innerHTML=`<span class="pill">📅 ${d.label}, ${d.date}</span><span class="pill">🥗 ${d.meals.length} meal times</span><span class="pill">🌿 No onion / garlic</span>`;
+const saved=JSON.parse(localStorage.getItem(key())||"{}");let idx=0;
+mealsEl.innerHTML=d.meals.map((m,mi)=>`<article class="meal" style="--accent:${colors[mi%colors.length]}"><div class="mealhead"><span class="mealname">${["🌅","🍳","🍌","🍚","☕","🌙","🍵"][mi]} ${m[0]}</span><span class="time">${m[1]||"Add time if needed"}</span></div>${m[2].map(f=>{const id=idx++;return `<div class="food-entry"><div class="food ${saved[id]?"done":""}"><div class="foodtop"><input class="check" type="checkbox" data-id="${id}" ${saved[id]?"checked":""} aria-label="Mark ${f[0]} complete"><span class="foodname">${f[0]}</span><span class="qty">${f[1]}</span></div>${f[2]?`<p class="foodnote">${f[2]}</p>`:""}</div>${foodRecipeMarkup(f)}</div>`}).join("")}<div class="actual-intake"><label for="actual-${d.date}-${mi}">What I actually ate + quantity</label><textarea class="actual-meal-input" data-meal-index="${mi}" id="actual-${d.date}-${mi}" placeholder="Write what you actually ate, substitutions and quantity..."></textarea></div></article>`).join("");
+mealsEl.querySelectorAll(".check").forEach(c=>c.addEventListener("change",()=>{const s=JSON.parse(localStorage.getItem(key())||"{}");s[c.dataset.id]=c.checked;localStorage.setItem(key(),JSON.stringify(s));c.closest(".food").classList.toggle("done",c.checked);updateProgress();if(typeof journalDate!=="undefined"){journalDate.value=days[active].date;loadJournal()}}));updateProgress();
+ loadActualMeals()
+ mealsEl.querySelectorAll(".actual-meal-input").forEach(el=>el.addEventListener("input",saveActualMeals));
+}
+function updateProgress(){const checks=[...mealsEl.querySelectorAll(".check")],done=checks.filter(c=>c.checked).length;document.getElementById("progressText").textContent=`${done} / ${checks.length} completed`;document.getElementById("progressFill").style.width=(checks.length?done/checks.length*100:0)+"%"}
+const permittedCategories={
+"VEGETABLES · GREEN LIST": ["Apple gourd / round gourd","Baby corn","Bamboo shoots","Banana blossom","Bitter gourd","Bok choy","Brussels sprouts","Carrot","Cassava","Celery","Celery stalk","Chayote / chow chow","Cluster beans","Collard greens","Cucumber","Drumstick","Edamame","Ginger","Green bell pepper","Green chilli","Ivy gourd","Olives","Plantain (raw banana)","Pointed gourd","Radish","Red tomato","Ridge gourd","Snake beans","Snake gourd","Spring onion (green tops only)","Sweet corn","Sweet potato","White potato","Yam","Yellow pumpkin (kaddu)","Zucchini","Oyster mushroom"],
+"FRUITS": ["Blueberry","Breadfruit","Shredded coconut","Dates","Dragon fruit","Durian","Firm banana","Fresh cranberries","Green papaya","Kiwi","Lemon","Lychee","Musk melon","Orange","Passion fruit","Pineapple","Ripe guava (skin peeled)","Starfruit","Sweet lime","Yellow papaya"],
+"CEREALS / GRAINS": ["Almond flour","Barnyard millet","Buckwheat","Finger millet","Foxtail millet","Kodo millet","Pearl millet","Puffed rice","Quinoa","Rice flakes","Rolled oats / steel-cut oats","Sourdough bread","White rice"],
+"DAIRY / CHEESE / SOY": ["Almond milk","Butter","Cheddar","Parmesan","Gouda","Swiss cheese","Gruyère","Emmental","Pecorino","Colby","Edam cheese","Havarti","Coconut cream","Coconut milk","Coconut powder","Ghee","Lactose-free buttermilk","Lactose-free milk (cow – A2)","Lactose-free yoghurt","Tempeh","Tofu"],
+"MEAT / POULTRY / SEAFOOD / EGGS": ["Bacon","Beef","Chicken","Duck","Egg","Fish","Pork","Prawn / shrimp"],
+"SEEDS": ["Caraway","Chia seed","Lotus seed","Poppy seeds","Pumpkin seeds","Sesame seeds","Flaxseeds"],
+"NUTS": ["Almond","Chestnut","Macadamia","Pecan","Walnut"],
+"DRINKS": ["Tea"],
+"CONDIMENTS / HERBS": ["All powder spices (pure spices)","Asafoetida","Mango powder","Coriander","Curry leaves","Mint"],
+"SUGAR / CHOCOLATE": ["Dark chocolate (≥70% cocoa)","Maple syrup","Vanilla essence","White sugar"],
+"COOKING OILS": ["Olive oil","Sunflower oil","Rice bran oil","Groundnut oil","Coconut oil","Mustard oil"]
+};
+const permittedList=document.getElementById("permittedList"),permittedSearch=document.getElementById("permittedSearch"),foodGroupSelect=document.getElementById("foodGroupSelect");
+const foodIcons={"apple gourd":"🥒","round gourd":"🥒","baby corn":"🌽","bamboo":"🎋","banana blossom":"🍌","bitter gourd":"🥒","bok choy":"🥬","brussels":"🥬","carrot":"🥕","cassava":"🥔","celery":"🥬","chayote":"🥒","cluster beans":"🫛","collard":"🥬","cucumber":"🥒","drumstick":"🥬","edamame":"🫛","ginger":"🫚","bell pepper":"🫑","green chilli":"🌶️","ivy gourd":"🥒","olive":"🫒","plantain":"🍌","pointed gourd":"🥒","radish":"🥕","tomato":"🍅","ridge gourd":"🥒","snake beans":"🫛","snake gourd":"🥒","spring onion":"🧅","sweet corn":"🌽","sweet potato":"🍠","white potato":"🥔","yam":"🍠","pumpkin":"🎃","zucchini":"🥒","mushroom":"🍄","blueberry":"🫐","breadfruit":"🍈","coconut":"🥥","date":"🌴","dragon fruit":"🐉","durian":"🍈","banana":"🍌","cranberr":"🍒","papaya":"🍈","kiwi":"🥝","lemon":"🍋","lychee":"🍒","melon":"🍈","orange":"🍊","passion":"🍈","pineapple":"🍍","guava":"🍐","starfruit":"⭐","lime":"🍋","almond":"🌰","millet":"🌾","buckwheat":"🌾","quinoa":"🌾","rice":"🍚","oat":"🥣","bread":"🍞","milk":"🥛","butter":"🧈","cheese":"🧀","ghee":"🧈","tofu":"🧊","tempeh":"🫘","bacon":"🥓","beef":"🥩","chicken":"🍗","duck":"🦆","egg":"🥚","fish":"🐟","prawn":"🦐","shrimp":"🦐","seed":"🌱","chia":"🌱","walnut":"🌰","chestnut":"🌰","macadamia":"🥜","pecan":"🌰","tea":"🍵","spice":"🌶️","asafoetida":"🧂","mango powder":"🥭","coriander":"🌿","curry leaves":"🌿","mint":"🌿","chocolate":"🍫","maple":"🍁","vanilla":"🌼","sugar":"🍚","oil":"🫗"};
+function foodIcon(item){const t=item.toLowerCase();for(const [key,icon] of Object.entries(foodIcons)){if(t.includes(key))return icon;}return "🥗";}
+Object.keys(permittedCategories).forEach(cat=>{const o=document.createElement("option");o.value=cat;o.textContent=cat;foodGroupSelect.appendChild(o)});
+function renderPermittedList(){const q=permittedSearch.value.trim().toLowerCase(),selected=foodGroupSelect.value;let count=0;permittedList.innerHTML=Object.entries(permittedCategories).filter(([cat])=>selected==="ALL"||cat===selected).map(([cat,items])=>{const found=items.filter(item=>item.toLowerCase().includes(q));if(!found.length)return "";count+=found.length;return `<section class="permitted-category"><h4>${cat}</h4><div class="permitted-items">${found.map(item=>`<div class="permitted-item"><span class="food-visual" role="img" aria-label="Illustration for ${item}">${foodIcon(item)}</span><span class="food-label">${item}</span></div>`).join("")}</div></section>`}).join("")||'<div class="permitted-category">No matching food found. Try another search or category.</div>';document.getElementById("permittedCount").textContent=`${count} items displayed`+(selected==="ALL"?" across all groups":" in selected group");}
+permittedSearch.addEventListener("input",renderPermittedList);foodGroupSelect.addEventListener("change",renderPermittedList);
+renderPermittedList();
+render();
+const today=new Date();document.querySelectorAll("#habitList input").forEach((el,i)=>{el.checked=localStorage.getItem("gut-habit-"+i)==="1";el.addEventListener("change",()=>localStorage.setItem("gut-habit-"+i,el.checked?"1":"0"))});
+
+// Extend the journal to 21 consecutive days. The source meal plan only supplies menus for Dec 18–24.
+const journalStart = new Date("2026-12-21T12:00:00");
+for(let offset=4; offset<21; offset++){
+  const dt=new Date(journalStart); dt.setDate(dt.getDate()+offset);
+  const iso=dt.toISOString().slice(0,10);
+  days.push({date:iso,label:dt.toLocaleDateString("en-IN",{weekday:"short"}),meals:[["Breakfast","",[]],["Mid-morning","",[]],["Lunch","",[]],["Evening","",[]],["Dinner","",[]]]});
+}
+render(); // Refresh the date strip now that all 21 journal days are available.
+const journalFields=["journalStool","journalFrequency","journalAcidity","journalBloating","journalWater","journalSleep","journalOther"];
+const journalLabels=["Stool consistency","Bowel movement frequency","Acidity / heartburn level","Gas / bloating level","Fluids (litres)","Sleep (hours)","Other observations"];
+const symptomBoxes=[...document.querySelectorAll("#symptomChecklist input")];
+const journalDate=document.getElementById("journalDate");
+function journalKey(date){return "gut-journal-"+date}
+function readJournal(date){return JSON.parse(localStorage.getItem(journalKey(date))||"{}")}
+function getActualMeals(date){
+ const day=days.find(d=>d.date===date);
+ if(!day||!day.meals.length)return [];
+ const entry=readJournal(date);
+ return day.meals.map((meal,i)=>({name:meal[0],time:meal[1],actual:(entry.actualMeals||{})[i]||""}));
+}
+function saveActualMeals(){
+ const date=days[active].date,entry=readJournal(date),actualMeals={...(entry.actualMeals||{})};
+ mealsEl.querySelectorAll(".actual-meal-input").forEach(el=>actualMeals[el.dataset.mealIndex]=el.value);
+ entry.date=date;entry.actualMeals=actualMeals;localStorage.setItem(journalKey(date),JSON.stringify(entry));
+}
+function loadActualMeals(){
+ const entry=readJournal(days[active].date);
+ mealsEl.querySelectorAll(".actual-meal-input").forEach(el=>el.value=(entry.actualMeals||{})[el.dataset.mealIndex]||"");
+}
+function loadJournal(){
+ const date=journalDate.value,entry=readJournal(date);
+ journalFields.forEach(id=>document.getElementById(id).value=entry[id]||"");
+ symptomBoxes.forEach(box=>box.checked=(entry.symptoms||[]).includes(box.value));
+ const dayIndex=days.findIndex(d=>d.date===date);
+ const hasPlan=dayIndex>=0&&days[dayIndex].meals.length>0;
+ document.getElementById("journalDayStatus").innerHTML=`<span class="pill">📅 ${new Date(date+"T12:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</span><span class="pill">${hasPlan?"🥗 Prescribed menu available above":"📝 Personal food log day"}</span><span class="pill">${entry.savedAt?"✓ Journal saved":"Not saved yet"}</span>`;
+ document.getElementById("journalSaveMsg").textContent=entry.savedAt?"Previously saved ✓":"";
+}
+journalDate.addEventListener("change",()=>{const idx=days.findIndex(d=>d.date===journalDate.value);if(idx>=0){active=idx;render();loadActualMeals()}loadJournal()});
+document.getElementById("dailyJournal").addEventListener("submit",e=>{
+ e.preventDefault();const date=journalDate.value;
+ if(date<"2026-12-21"||date>"2027-01-10"){alert("Please choose a date within the 21-day plan.");return}
+ const entry=readJournal(date);entry.date=date;entry.savedAt=new Date().toLocaleString();
+ journalFields.forEach(id=>entry[id]=document.getElementById(id).value.trim());
+ entry.symptoms=symptomBoxes.filter(box=>box.checked).map(box=>box.value);
+ const mealDay=days.find(d=>d.date===date);if(mealDay&&mealDay.meals.length){entry.actualMeals={...(entry.actualMeals||{})};mealsEl.querySelectorAll(".actual-meal-input").forEach(el=>entry.actualMeals[el.dataset.mealIndex]=el.value.trim())}
+ localStorage.setItem(journalKey(date),JSON.stringify(entry));
+ loadJournal();document.getElementById("journalSaveMsg").textContent="Saved on this device ✓";
+});
+function pdfText(doc,label,value,y){
+ const text=value&&value.trim()?value.trim():"Not entered";
+ const lines=doc.splitTextToSize(text,175);
+ doc.setFont("helvetica","bold");doc.text(label,16,y);y+=7;
+ doc.setFont("helvetica","normal");
+ lines.forEach(line=>{if(y>278){doc.addPage();y=18}doc.text(line,16,y);y+=6});
+ return y+4;
+}
+document.getElementById("downloadDayPdf").addEventListener("click",()=>{
+ const date=journalDate.value,entry=readJournal(date);
+ if(!date){alert("Choose a date first.");return}
+ if(!entry.savedAt){alert("Please save this day's journal before downloading its PDF.");return}
+ if(!window.jspdf||!window.jspdf.jsPDF){alert("PDF generator could not load. Please check your internet connection and try again.");return}
+ const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+ doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text("Daily Food & Symptom Diary",16,20);
+ doc.setFontSize(11);doc.setFont("helvetica","normal");
+ doc.text("Date: "+new Date(date+"T12:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),16,29);
+ doc.text("21-day Low-FODMAP tracking journal",16,36);
+ doc.setDrawColor(180,210,190);doc.line(16,41,194,41);
+ let y=51;doc.setFontSize(11);
+ const actualMeals=getActualMeals(date).filter(m=>m.actual.trim()).map(m=>`${m.name} (${m.time}): ${m.actual}`);
+ y=pdfText(doc,"What I actually ate (as entered by me)",actualMeals.join("\\n"),y);
+ y=pdfText(doc,"Symptoms (selected)",(entry.symptoms||[]).join(", "),y);
+ for(let i=0;i<journalFields.length;i++){y=pdfText(doc,journalLabels[i],entry[journalFields[i]],y)}
+ if(y>270){doc.addPage();y=18}
+ doc.setFontSize(8);doc.setTextColor(110);doc.text("Personal tracking record. Follow your dietitian's prescribed advice.",16,287);
+ const filename=date.split("-").reverse().join("-")+"-Diet-Diary.pdf";
+ doc.save(filename);
+});
+loadJournal();
+if(days[active]){journalDate.value=days[active].date;loadActualMeals();loadJournal()}
+</script>
+</body></html>
